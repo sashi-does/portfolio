@@ -1,67 +1,55 @@
 import { ExternalLink, Github } from "lucide-react";
+import Image from "next/image";
 import { projects } from "../lib/data";
 import Heading from "../ui/heading";
-import Image from "next/image";
 
 export default function Projects() {
   return (
-    <section className="w-full max-w-4xl mx-auto px-4 sm:px-6 md:px-10 py-12">
+    <section className="py-12">
       <Heading>Projects</Heading>
-
-      <div className="grid sm:grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid gap-5 sm:grid-cols-2">
         {projects.map((project) => (
-          <div
-            key={project.title}
-            className="bg-[#111111] border border-neutral-800 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow duration-300"
-          >
-            {project.image && (
+          <div key={project.title} className="flex flex-col rounded-lg border border-neutral-800 bg-neutral-950 p-4">
+            <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
               <Image
-                width={400}
-                height={192}
                 src={project.image}
                 alt={project.title}
-                className="w-full h-48 object-cover rounded-md mb-4"
+                width={640}
+                height={360}
+                className="h-40 w-full rounded-md object-cover object-top"
               />
-            )}
-
-            <div className="flex items-center justify-between">
-              <h3 className="text-white text-xl font-semibold">
-                {project.title}
-              </h3>
-              <div className="flex gap-3">
+            </a>
+            <div className="mt-4 flex items-center justify-between">
+              <h3 className="font-medium text-white">{project.title}</h3>
+              <div className="flex gap-3 text-neutral-500">
                 {project.githubUrl && (
                   <a
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-neutral-400 hover:text-amber-400 transition"
+                    aria-label={`${project.title} on GitHub`}
+                    className="hover:text-amber-400"
                   >
-                    <Github size={18} />
+                    <Github size={16} />
                   </a>
                 )}
                 <a
                   href={project.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-neutral-400 hover:text-amber-400 transition"
+                  aria-label={`Open ${project.title}`}
+                  className="hover:text-amber-400"
                 >
-                  <ExternalLink size={18} />
+                  <ExternalLink size={16} />
                 </a>
               </div>
             </div>
-
-            <p className="text-sm text-neutral-500 mt-1">{project.date}</p>
-            <p className="text-sm text-neutral-300 mt-3">
-              {project.description}
-            </p>
-
-            <div className="flex flex-wrap gap-2 mt-4">
-              {project.tech.map((tech) => (
-                <span
-                  key={tech}
-                  className="bg-neutral-800 text-neutral-200 text-xs px-2 py-1 rounded-md"
-                >
-                  {tech}
+            <p className="text-xs text-neutral-500">{project.tagline}</p>
+            <p className="mt-3 flex-1 text-sm leading-relaxed text-neutral-400">{project.description}</p>
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              {project.tech.map((t) => (
+                <span key={t} className="rounded bg-neutral-900 px-2 py-0.5 text-xs text-neutral-400">
+                  {t}
                 </span>
               ))}
             </div>
