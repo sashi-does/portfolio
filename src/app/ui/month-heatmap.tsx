@@ -58,8 +58,9 @@ export default function MonthHeatmap({
   return (
     <div className="overflow-x-auto">
       <div className={`flex min-w-max justify-between ${compact ? "gap-[3px]" : "gap-1.5"}`}>
-        {months.map((m) => (
-          <div key={m.key} className="flex flex-col items-center">
+        {months.map((m, i) => (
+          // Phones only have room for the latest 6 months.
+          <div key={m.key} className={`flex-col items-center ${i < months.length - 6 ? "hidden sm:flex" : "flex"}`}>
             <div className="flex gap-[2px]">
               {m.weeks.map((week, w) => (
                 <div key={w} className="flex flex-col gap-[2px]">
